@@ -1,0 +1,38 @@
+{
+  "customer": {
+    "id": "cust_rudo_001",
+    "fullName": "Rudo Moyo",
+    "firstName": "Rudo",
+    "initials": "RM",
+    "maskedPhone": "+263 77 *** 4567",
+    "identityStatus": "notStarted"
+  },
+  "balance": {
+    "currency": "USD",
+    "amount": 1240.50,
+    "updatedLabel": "Updated just now"
+  },
+  "card": {
+    "id": "card_wm_4417",
+    "brand": "Wiremit Visa",
+    "last4": "4417",
+    "expiry": "08/29",
+    "cardholderName": "RUDO MOYO",
+    "isFrozen": false,
+    "contactlessEnabled": true,
+    "onlinePaymentsEnabled": true,
+    "walletStatus": "notAdded",
+    "isEligibleForWallet": true
+  },
+  "featuredActivity": [
+    {
+      "id": "act_0000",
+      "recipientName": "Tariro M.",
+      "initials": "TM",
+      "timestampLabel": "Today, 08:12",
+      "currency": "USD",
+      "amount": 100.00,
+      "status": "pending"
+    }
+  ]
+}
