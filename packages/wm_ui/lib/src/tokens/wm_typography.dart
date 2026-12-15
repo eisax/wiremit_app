@@ -28,4 +28,11 @@ abstract final class WmTypography {
     height: 24 / 17,
     fontWeight: FontWeight.w500,
   );
+
+  static const TextStyle body = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 15,
+    height: 22 / 15,
+    fontWeight: FontWeight.w400,
+  );
 }
