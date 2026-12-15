@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'wm_colors.dart';
 import 'wm_layout.dart';
-
+import 'wm_typography.dart';
 
 abstract final class WmTheme {
   static ThemeData light() => _build(Brightness.light, WmColors.light);
