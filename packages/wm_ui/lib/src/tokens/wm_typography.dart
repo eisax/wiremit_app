@@ -35,4 +35,11 @@ abstract final class WmTypography {
     height: 22 / 15,
     fontWeight: FontWeight.w400,
   );
+
+  static const TextStyle caption = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 13,
+    height: 18 / 13,
+    fontWeight: FontWeight.w400,
+  );
 }
