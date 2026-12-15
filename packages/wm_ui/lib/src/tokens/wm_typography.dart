@@ -42,4 +42,11 @@ abstract final class WmTypography {
     height: 18 / 13,
     fontWeight: FontWeight.w400,
   );
+
+  static const TextStyle button = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 15,
+    height: 20 / 15,
+    fontWeight: FontWeight.w600,
+  );
 }
