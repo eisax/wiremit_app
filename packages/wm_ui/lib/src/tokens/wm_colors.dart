@@ -1,6 +1,9 @@
-// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+/// Semantic color tokens for the Wiremit design system.
+///
+/// Anchored in Wiremit's brand palette (Deep Teal `#022731`, Dark Gradient
+/// `#000506` -> `#00262E`, Vibrant Green `#17CF17`, Neon Lime `#63E45B`),
 /// with every text/background pairing meeting WCAG AA contrast (>= 4.5:1).
 @immutable
 class WmColors extends ThemeExtension<WmColors> {

@@ -4,6 +4,7 @@ import 'wm_colors.dart';
 import 'wm_layout.dart';
 import 'wm_typography.dart';
 
+/// Builds [ThemeData] for Light and Dark modes from Wiremit tokens.
 abstract final class WmTheme {
   static ThemeData light() => _build(Brightness.light, WmColors.light);
   static ThemeData dark() => _build(Brightness.dark, WmColors.dark);

@@ -1,11 +1,10 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import '../tokens/wm_colors.dart';
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_typography.dart';
 
 enum WmButtonVariant { primary, secondary, text }
+
 
 class WmButton extends StatelessWidget {
   const WmButton({

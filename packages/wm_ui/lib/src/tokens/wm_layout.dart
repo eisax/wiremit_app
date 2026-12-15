@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// 4 pt spacing grid and layout constants.
 abstract final class WmSpacing {
   static const double xs = 4;
   static const double sm = 8;
@@ -14,6 +15,7 @@ abstract final class WmSpacing {
   static const double iconSize = 24;
 }
 
+/// Corner radius tokens.
 abstract final class WmRadius {
   static const double input = 8;
   static const double card = 12;
@@ -24,6 +26,7 @@ abstract final class WmRadius {
   static final BorderRadius pillBorder = BorderRadius.circular(pill);
 }
 
+/// Motion tokens (200 ms, ease-out, respecting system reduce-motion).
 abstract final class WmMotion {
   static const Duration duration = Duration(milliseconds: 200);
   static const Curve curve = Curves.easeOut;

@@ -4,7 +4,6 @@ import '../tokens/wm_typography.dart';
 
 enum WmWalletPlatform { apple, google }
 
-
 class WmWalletButton extends StatelessWidget {
   const WmWalletButton({
     super.key,

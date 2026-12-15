@@ -1,12 +1,9 @@
-// ignore_for_file: deprecated_member_use, unused_import
-
 import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
-
 import '../tokens/wm_colors.dart';
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_typography.dart';
+
 
 class WmDocumentCameraFrame extends StatelessWidget {
   const WmDocumentCameraFrame({
@@ -80,11 +77,7 @@ class _CornerBracketsPainter extends CustomPainter {
     canvas.drawLine(Offset(size.width, 0), Offset(size.width, len), paint);
     // Bottom-left
     canvas.drawLine(Offset(0, size.height), Offset(len, size.height), paint);
-    canvas.drawLine(
-      Offset(0, size.height),
-      Offset(0, size.height - len),
-      paint,
-    );
+    canvas.drawLine(Offset(0, size.height), Offset(0, size.height - len), paint);
     // Bottom-right
     canvas.drawLine(
       Offset(size.width, size.height),
@@ -131,7 +124,10 @@ class WmLivenessOvalFrame extends StatelessWidget {
             child: SizedBox(
               width: 224,
               height: 284,
-              child: ColoredBox(color: colors.surfaceVariant, child: preview),
+              child: ColoredBox(
+                color: colors.surfaceVariant,
+                child: preview,
+              ),
             ),
           ),
           TweenAnimationBuilder<double>(
@@ -198,7 +194,7 @@ class _OvalProgressPainter extends CustomPainter {
       oldDelegate.trackColor != trackColor;
 }
 
-
+/// Small pill tip badge used under document capture and liveness prompts.
 class WmTipChip extends StatelessWidget {
   const WmTipChip({
     super.key,

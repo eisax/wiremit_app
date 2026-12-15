@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wm_ui/src/components/wm_button.dart';
-import 'package:wm_ui/src/components/wm_status_chip.dart';
 import 'package:wm_ui/wm_ui.dart';
 
 void main() {

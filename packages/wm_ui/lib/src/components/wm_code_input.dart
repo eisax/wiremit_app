@@ -1,12 +1,10 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../tokens/wm_colors.dart';
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_typography.dart';
 
-/// 6-digit verification code input with label above and error message below.
+
 class WmCodeInput extends StatefulWidget {
   const WmCodeInput({
     super.key,

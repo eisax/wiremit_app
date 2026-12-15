@@ -3,6 +3,7 @@ import '../tokens/wm_colors.dart';
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_typography.dart';
 
+/// Virtual Wiremit Visa card visual supporting masked/revealed details and frozen state.
 class WmCardTile extends StatelessWidget {
   const WmCardTile({
     super.key,
