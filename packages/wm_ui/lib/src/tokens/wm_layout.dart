@@ -13,3 +13,13 @@ abstract final class WmSpacing {
   static const double buttonHeight = 52;
   static const double iconSize = 24;
 }
+
+abstract final class WmRadius {
+  static const double input = 8;
+  static const double card = 12;
+  static const double pill = 999;
+
+  static final BorderRadius inputBorder = BorderRadius.circular(input);
+  static final BorderRadius cardBorder = BorderRadius.circular(card);
+  static final BorderRadius pillBorder = BorderRadius.circular(pill);
+}
