@@ -1,12 +1,8 @@
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 
-
 class CoverCameraPreview extends StatelessWidget {
-  const CoverCameraPreview({
-    super.key,
-    required this.controller,
-  });
+  const CoverCameraPreview({super.key, required this.controller});
 
   final CameraController controller;
 

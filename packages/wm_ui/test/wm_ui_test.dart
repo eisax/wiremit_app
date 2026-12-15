@@ -9,10 +9,7 @@ void main() {
       MaterialApp(
         theme: WmTheme.light(),
         home: Scaffold(
-          body: WmButton(
-            label: 'Submit',
-            onPressed: () => tapped = true,
-          ),
+          body: WmButton(label: 'Submit', onPressed: () => tapped = true),
         ),
       ),
     );

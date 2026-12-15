@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../tokens/wm_colors.dart';
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_typography.dart';
@@ -33,8 +34,8 @@ class WmStepIndicator extends StatelessWidget {
               final color = isCompleted
                   ? colors.primary
                   : isCurrent
-                      ? colors.textPrimary
-                      : colors.border;
+                  ? colors.textPrimary
+                  : colors.border;
 
               return Expanded(
                 child: AnimatedContainer(
@@ -55,9 +56,7 @@ class WmStepIndicator extends StatelessWidget {
           const SizedBox(height: WmSpacing.sm),
           Text(
             'Step $currentStep of $totalSteps: $stepLabel',
-            style: WmTypography.caption.copyWith(
-              color: colors.textSecondary,
-            ),
+            style: WmTypography.caption.copyWith(color: colors.textSecondary),
           ),
         ],
       ),

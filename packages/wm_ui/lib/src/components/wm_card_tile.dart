@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../tokens/wm_colors.dart';
+
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_typography.dart';
 
@@ -30,9 +30,9 @@ class WmCardTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.wmColors;
-    final cardNumberText =
-        isRevealed && fullNumber != null ? fullNumber! : '••••  ••••  ••••  $last4';
+    final cardNumberText = isRevealed && fullNumber != null
+        ? fullNumber!
+        : '••••  ••••  ••••  $last4';
 
     return Semantics(
       label: isFrozen
@@ -130,168 +130,174 @@ class WmCardTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'wiremit',
-                  style: WmTypography.heading.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.4,
-                  ),
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (isFrozen)
-                      Container(
-                        margin: const EdgeInsets.only(right: WmSpacing.sm),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: WmSpacing.sm,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.16),
-                          borderRadius: WmRadius.pillBorder,
-                        ),
-                        child: Text(
-                          'FROZEN',
-                          style: WmTypography.caption.copyWith(
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    brandIcon ??
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
                         Text(
-                          'VISA',
+                          'wiremit',
                           style: WmTypography.heading.copyWith(
-                            color: Colors.white.withValues(alpha: 0.9),
+                            color: Colors.white,
                             fontWeight: FontWeight.w600,
-                            letterSpacing: 1.2,
+                            letterSpacing: 0.4,
                           ),
                         ),
-                  ],
-                ),
-              ],
-            ),
-            const SizedBox(height: WmSpacing.xl),
-            Text(
-              cardNumberText,
-              style: WmTypography.heading.copyWith(
-                color: Colors.white,
-                fontFeatures: const [FontFeature.tabularFigures()],
-                letterSpacing: 1.4,
-              ),
-            ),
-            const SizedBox(height: WmSpacing.xl),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'CARDHOLDER',
-                        style: WmTypography.caption.copyWith(
-                          color: Colors.white.withValues(alpha: 0.65),
-                          fontSize: 10,
-                          letterSpacing: 0.8,
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (isFrozen)
+                              Container(
+                                margin: const EdgeInsets.only(
+                                  right: WmSpacing.sm,
+                                ),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: WmSpacing.sm,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.16),
+                                  borderRadius: WmRadius.pillBorder,
+                                ),
+                                child: Text(
+                                  'FROZEN',
+                                  style: WmTypography.caption.copyWith(
+                                    color: Colors.white,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            brandIcon ??
+                                Text(
+                                  'VISA',
+                                  style: WmTypography.heading.copyWith(
+                                    color: Colors.white.withValues(alpha: 0.9),
+                                    fontWeight: FontWeight.w600,
+                                    letterSpacing: 1.2,
+                                  ),
+                                ),
+                          ],
                         ),
-                      ),
-                      Text(
-                        cardholderName.toUpperCase(),
-                        style: WmTypography.body.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: WmSpacing.md),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      'EXPIRES',
-                      style: WmTypography.caption.copyWith(
-                        color: Colors.white.withValues(alpha: 0.65),
-                        fontSize: 10,
-                        letterSpacing: 0.8,
-                      ),
+                      ],
                     ),
+                    const SizedBox(height: WmSpacing.xl),
                     Text(
-                      expiry,
-                      style: WmTypography.body.copyWith(
+                      cardNumberText,
+                      style: WmTypography.heading.copyWith(
                         color: Colors.white,
                         fontFeatures: const [FontFeature.tabularFigures()],
+                        letterSpacing: 1.4,
                       ),
                     ),
-                  ],
-                ),
-                if (isRevealed && cvv != null) ...[
-                  const SizedBox(width: WmSpacing.lg),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        'CVV',
-                        style: WmTypography.caption.copyWith(
-                          color: Colors.white.withValues(alpha: 0.65),
-                          fontSize: 10,
-                          letterSpacing: 0.8,
+                    const SizedBox(height: WmSpacing.xl),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'CARDHOLDER',
+                                style: WmTypography.caption.copyWith(
+                                  color: Colors.white.withValues(alpha: 0.65),
+                                  fontSize: 10,
+                                  letterSpacing: 0.8,
+                                ),
+                              ),
+                              Text(
+                                cardholderName.toUpperCase(),
+                                style: WmTypography.body.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      Text(
-                        cvv!,
-                        style: WmTypography.body.copyWith(
-                          color: Colors.white,
-                          fontFeatures: const [FontFeature.tabularFigures()],
+                        const SizedBox(width: WmSpacing.md),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              'EXPIRES',
+                              style: WmTypography.caption.copyWith(
+                                color: Colors.white.withValues(alpha: 0.65),
+                                fontSize: 10,
+                                letterSpacing: 0.8,
+                              ),
+                            ),
+                            Text(
+                              expiry,
+                              style: WmTypography.body.copyWith(
+                                color: Colors.white,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        if (isRevealed && cvv != null) ...[
+                          const SizedBox(width: WmSpacing.lg),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                'CVV',
+                                style: WmTypography.caption.copyWith(
+                                  color: Colors.white.withValues(alpha: 0.65),
+                                  fontSize: 10,
+                                  letterSpacing: 0.8,
+                                ),
+                              ),
+                              Text(
+                                cvv!,
+                                style: WmTypography.body.copyWith(
+                                  color: Colors.white,
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ],
+                    ),
+                    if (walletBadge != null) ...[
+                      const SizedBox(height: WmSpacing.md),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: WmSpacing.sm,
+                          vertical: WmSpacing.xs,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.14),
+                          borderRadius: WmRadius.pillBorder,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.check_circle_outline,
+                              size: 14,
+                              color: Colors.white,
+                            ),
+                            const SizedBox(width: WmSpacing.xs),
+                            Text(
+                              walletBadge!,
+                              style: WmTypography.caption.copyWith(
+                                color: Colors.white,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
-                  ),
-                ],
-              ],
-            ),
-            if (walletBadge != null) ...[
-              const SizedBox(height: WmSpacing.md),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: WmSpacing.sm,
-                  vertical: WmSpacing.xs,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.14),
-                  borderRadius: WmRadius.pillBorder,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.check_circle_outline,
-                      size: 14,
-                      color: Colors.white,
-                    ),
-                    const SizedBox(width: WmSpacing.xs),
-                    Text(
-                      walletBadge!,
-                      style: WmTypography.caption.copyWith(
-                        color: Colors.white,
-                        fontSize: 12,
-                      ),
-                    ),
                   ],
                 ),
-              ),
-            ],
-          ],
-        ),
               ),
             ],
           ),

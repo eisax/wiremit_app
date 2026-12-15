@@ -1,10 +1,12 @@
 import 'dart:async';
+
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wm_ui/wm_ui.dart';
+
 import '../../core/liveness_sequence.dart';
 import '../../core/providers.dart';
 import '../../core/wm_page_route.dart';
@@ -89,8 +91,9 @@ class _LivenessCheckScreenState extends ConsumerState<LivenessCheckScreen> {
     _poseTimer = Timer.periodic(const Duration(milliseconds: 550), (_) {
       if (!mounted || _navigated) return;
       final prevIndex = _liveness.currentIndex;
-      final simulateFail =
-          ref.read(debugSettingsProvider).simulateLivenessFailure;
+      final simulateFail = ref
+          .read(debugSettingsProvider)
+          .simulateLivenessFailure;
       final next = _sequenceController.advanceHold(
         _liveness,
         delta: 0.34,
@@ -114,9 +117,7 @@ class _LivenessCheckScreenState extends ConsumerState<LivenessCheckScreen> {
       final next = _sequenceController.tickSecond(_liveness);
       setState(() => _liveness = next);
       if (next.outcome == LivenessOutcome.timedOut) {
-        _onLivenessFailed(
-          next.failureReason ?? 'Liveness check timed out.',
-        );
+        _onLivenessFailed(next.failureReason ?? 'Liveness check timed out.');
       }
     });
   }
@@ -134,8 +135,12 @@ class _LivenessCheckScreenState extends ConsumerState<LivenessCheckScreen> {
     _poseTimer?.cancel();
     _timeoutTimer?.cancel();
 
-    final selfieBytes = Uint8List.fromList('SIMULATED_SELFIE_LIVENESS'.codeUnits);
-    final selfiePath = await ref.read(cryptoStorageProvider).writeEncryptedBytes(
+    final selfieBytes = Uint8List.fromList(
+      'SIMULATED_SELFIE_LIVENESS'.codeUnits,
+    );
+    final selfiePath = await ref
+        .read(cryptoStorageProvider)
+        .writeEncryptedBytes(
           fileName: 'selfie_liveness',
           plainBytes: selfieBytes,
         );
@@ -160,9 +165,7 @@ class _LivenessCheckScreenState extends ConsumerState<LivenessCheckScreen> {
     _timeoutTimer?.cancel();
 
     final retry = await Navigator.of(context).push<bool>(
-      WmPageRoute<bool>(
-        builder: (_) => LivenessFailedScreen(reason: reason),
-      ),
+      WmPageRoute<bool>(builder: (_) => LivenessFailedScreen(reason: reason)),
     );
     if (!mounted) return;
 
@@ -215,10 +218,11 @@ class _LivenessCheckScreenState extends ConsumerState<LivenessCheckScreen> {
               const Spacer(),
               WmLivenessOvalFrame(
                 progress: _liveness.overallProgress,
-                hasError: _liveness.outcome == LivenessOutcome.failed ||
+                hasError:
+                    _liveness.outcome == LivenessOutcome.failed ||
                     _liveness.outcome == LivenessOutcome.timedOut,
-                preview: _frontCamera != null &&
-                        _frontCamera!.value.isInitialized
+                preview:
+                    _frontCamera != null && _frontCamera!.value.isInitialized
                     ? CoverCameraPreview(controller: _frontCamera!)
                     : Center(
                         child: Column(

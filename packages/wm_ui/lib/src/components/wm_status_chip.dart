@@ -1,17 +1,10 @@
 import 'package:flutter/material.dart';
+
 import '../tokens/wm_colors.dart';
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_typography.dart';
 
-enum WmStatusKind {
-  pending,
-  paid,
-  active,
-  failed,
-  cancelled,
-  neutral,
-}
-
+enum WmStatusKind { pending, paid, active, failed, cancelled, neutral }
 
 class WmStatusChip extends StatelessWidget {
   const WmStatusChip({
@@ -31,21 +24,16 @@ class WmStatusChip extends StatelessWidget {
 
     final (bg, fg) = switch (kind) {
       WmStatusKind.pending => (
-          colors.warningContainer,
-          colors.onWarningContainer,
-        ),
+        colors.warningContainer,
+        colors.onWarningContainer,
+      ),
       WmStatusKind.paid || WmStatusKind.active => (
-          colors.successContainer,
-          colors.onSuccessContainer,
-        ),
-      WmStatusKind.failed => (
-          colors.errorContainer,
-          colors.onErrorContainer,
-        ),
-      WmStatusKind.cancelled || WmStatusKind.neutral => (
-          colors.surfaceVariant,
-          colors.textSecondary,
-        ),
+        colors.successContainer,
+        colors.onSuccessContainer,
+      ),
+      WmStatusKind.failed => (colors.errorContainer, colors.onErrorContainer),
+      WmStatusKind.cancelled ||
+      WmStatusKind.neutral => (colors.surfaceVariant, colors.textSecondary),
     };
 
     return Semantics(
@@ -55,10 +43,7 @@ class WmStatusChip extends StatelessWidget {
           horizontal: WmSpacing.md,
           vertical: WmSpacing.xs,
         ),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: WmRadius.pillBorder,
-        ),
+        decoration: BoxDecoration(color: bg, borderRadius: WmRadius.pillBorder),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

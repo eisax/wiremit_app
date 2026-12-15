@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../tokens/wm_colors.dart';
 import '../tokens/wm_typography.dart';
 
@@ -27,8 +28,8 @@ class WmAmountDisplay extends StatelessWidget {
     );
 
     final displayText = isHidden ? 'USD ••••••' : formattedAmount;
-    final semantics = semanticLabel ??
-        (isHidden ? 'Balance hidden' : formattedAmount);
+    final semantics =
+        semanticLabel ?? (isHidden ? 'Balance hidden' : formattedAmount);
 
     return Semantics(
       label: semantics,

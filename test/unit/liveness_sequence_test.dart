@@ -4,7 +4,10 @@ import 'package:wiremit_app/core/liveness_sequence.dart';
 void main() {
   group('LivenessSequenceController', () {
     test('completes full sequence and transitions to passed', () {
-      final controller = LivenessSequenceController(seed: 42, timeoutSeconds: 20);
+      final controller = LivenessSequenceController(
+        seed: 42,
+        timeoutSeconds: 20,
+      );
       var state = controller.createInitial();
 
       expect(state.steps.length, 4);

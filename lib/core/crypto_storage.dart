@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:path_provider/path_provider.dart';
@@ -9,7 +10,7 @@ import 'package:path_provider/path_provider.dart';
 /// app-private temporary storage, and deletes them once submitted or abandoned.
 class CryptoStorageService {
   CryptoStorageService({FlutterSecureStorage? secureStorage})
-      : _secureStorage = secureStorage ?? const FlutterSecureStorage();
+    : _secureStorage = secureStorage ?? const FlutterSecureStorage();
 
   static const _keyStorageKey = 'wm_kyc_aes_key_v1';
   final FlutterSecureStorage _secureStorage;
@@ -22,10 +23,7 @@ class CryptoStorageService {
     }
     final secretKey = await _cipher.newSecretKey();
     final raw = await secretKey.extractBytes();
-    await _secureStorage.write(
-      key: _keyStorageKey,
-      value: base64Encode(raw),
-    );
+    await _secureStorage.write(key: _keyStorageKey, value: base64Encode(raw));
     return secretKey;
   }
 
@@ -67,11 +65,7 @@ class CryptoStorageService {
     final cipherText = data.sublist(28);
 
     final key = await _getOrCreateKey();
-    final secretBox = SecretBox(
-      cipherText,
-      nonce: nonce,
-      mac: Mac(macBytes),
-    );
+    final secretBox = SecretBox(cipherText, nonce: nonce, mac: Mac(macBytes));
     final clear = await _cipher.decrypt(secretBox, secretKey: key);
     return Uint8List.fromList(clear);
   }

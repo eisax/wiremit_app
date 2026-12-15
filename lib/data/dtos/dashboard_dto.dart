@@ -90,11 +90,8 @@ class BalanceDto {
   final double amount;
   final String updatedLabel;
 
-  Balance toDomain() => Balance(
-        currency: currency,
-        amount: amount,
-        updatedLabel: updatedLabel,
-      );
+  Balance toDomain() =>
+      Balance(currency: currency, amount: amount, updatedLabel: updatedLabel);
 }
 
 class CardDto {

@@ -1,7 +1,9 @@
 import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wm_ui/wm_ui.dart';
+
 import '../../core/providers.dart';
 import '../../core/wm_page_route.dart';
 import '../../domain/models.dart';
@@ -49,8 +51,9 @@ class _ReviewSubmitScreenState extends ConsumerState<ReviewSubmitScreen> {
     final storage = ref.read(cryptoStorageProvider);
     try {
       final doc = await storage.readDecryptedBytes(widget.encryptedDocPath);
-      final selfie =
-          await storage.readDecryptedBytes(widget.encryptedSelfiePath);
+      final selfie = await storage.readDecryptedBytes(
+        widget.encryptedSelfiePath,
+      );
       if (!mounted) return;
       setState(() {
         _docPreviewBytes = doc;
@@ -112,7 +115,8 @@ class _ReviewSubmitScreenState extends ConsumerState<ReviewSubmitScreen> {
                         icon: Icons.badge_outlined,
                         previewBytes: _docPreviewBytes,
                         title: docTitle,
-                        subtitle: '${widget.documentSummary} · Clear and readable',
+                        subtitle:
+                            '${widget.documentSummary} · Clear and readable',
                         onRetake: () async {
                           await ref.read(cryptoStorageProvider).purgeAll();
                           if (context.mounted) {

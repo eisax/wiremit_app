@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:wm_ui/wm_ui.dart';
 
-
 class LivenessFailedScreen extends StatelessWidget {
-  const LivenessFailedScreen({
-    super.key,
-    required this.reason,
-  });
+  const LivenessFailedScreen({super.key, required this.reason});
 
   final String reason;
 
@@ -63,8 +59,9 @@ class LivenessFailedScreen extends StatelessWidget {
                   children: [
                     Text(
                       'Tips for a quick pass',
-                      style: WmTypography.heading
-                          .copyWith(color: colors.textPrimary),
+                      style: WmTypography.heading.copyWith(
+                        color: colors.textPrimary,
+                      ),
                     ),
                     const SizedBox(height: WmSpacing.sm),
                     _AdviceLine(
@@ -76,7 +73,8 @@ class LivenessFailedScreen extends StatelessWidget {
                       color: colors.textSecondary,
                     ),
                     _AdviceLine(
-                      text: 'Follow each prompt slowly until the ring completes.',
+                      text:
+                          'Follow each prompt slowly until the ring completes.',
                       color: colors.textSecondary,
                     ),
                   ],
@@ -116,10 +114,7 @@ class _AdviceLine extends StatelessWidget {
         children: [
           Text('• ', style: WmTypography.body.copyWith(color: color)),
           Expanded(
-            child: Text(
-              text,
-              style: WmTypography.body.copyWith(color: color),
-            ),
+            child: Text(text, style: WmTypography.body.copyWith(color: color)),
           ),
         ],
       ),

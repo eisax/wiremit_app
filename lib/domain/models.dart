@@ -8,13 +8,7 @@ enum ActivityKind { transfer, wallet }
 
 enum DocumentType { passport, nationalId, licence }
 
-enum LivenessStepType {
-  lookStraight,
-  blink,
-  turnLeft,
-  turnRight,
-  smile,
-}
+enum LivenessStepType { lookStraight, blink, turnLeft, turnRight, smile }
 
 class Customer {
   const Customer({

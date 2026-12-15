@@ -1,14 +1,15 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wm_ui/wm_ui.dart';
+
 import '../../core/formatters.dart';
 import '../../core/providers.dart';
 import '../../core/validators.dart';
 import '../../core/wm_page_route.dart';
 import '../../domain/models.dart';
 import 'card_added_screen.dart';
-
 
 class AddToWalletConfirmScreen extends ConsumerStatefulWidget {
   const AddToWalletConfirmScreen({
@@ -70,19 +71,17 @@ class _AddToWalletConfirmScreenState
   Future<void> _submit() async {
     final isIneligible =
         ref.read(debugSettingsProvider).simulateCardIneligible ||
-            !widget.card.isEligibleForWallet;
+        !widget.card.isEligibleForWallet;
     if (isIneligible) {
       setState(() {
-        _flowError =
-            'This card is not eligible for digital wallet provisioning right now. Contact Wiremit support.';
+        _flowError = 'This card is not eligible for digital wallet provisioning right now. Contact Wiremit support.';
       });
       return;
     }
 
     if (_wrongAttempts >= 3) {
       setState(() {
-        _flowError =
-            'Too many incorrect attempts. Please request a new code or try again later.';
+        _flowError = 'Too many incorrect attempts. Please request a new code or try again later.';
       });
       return;
     }
@@ -93,8 +92,7 @@ class _AddToWalletConfirmScreenState
         _wrongAttempts += 1;
         _otpError = validationError;
         if (_wrongAttempts >= 3) {
-          _flowError =
-              'Too many incorrect attempts (3/3). Verification locked for this session.';
+          _flowError = 'Too many incorrect attempts (3/3). Verification locked for this session.';
         }
       });
       return;
@@ -166,7 +164,8 @@ class _AddToWalletConfirmScreenState
     final walletName = widget.platform == WmWalletPlatform.apple
         ? 'Apple Wallet'
         : 'Google Wallet';
-    final canSubmit = _code.length == 6 &&
+    final canSubmit =
+        _code.length == 6 &&
         _acceptedTerms &&
         !_isSubmitting &&
         _wrongAttempts < 3;
@@ -227,14 +226,16 @@ class _AddToWalletConfirmScreenState
                       const SizedBox(height: WmSpacing.xl),
                       Text(
                         "Confirm it's you",
-                        style: WmTypography.title
-                            .copyWith(color: colors.textPrimary),
+                        style: WmTypography.title.copyWith(
+                          color: colors.textPrimary,
+                        ),
                       ),
                       const SizedBox(height: WmSpacing.xs),
                       Text(
                         'We sent a 6-digit code to ${widget.customer.maskedPhone}.',
-                        style: WmTypography.body
-                            .copyWith(color: colors.textSecondary),
+                        style: WmTypography.body.copyWith(
+                          color: colors.textSecondary,
+                        ),
                       ),
                       const SizedBox(height: WmSpacing.lg),
                       WmCodeInput(
@@ -267,8 +268,9 @@ class _AddToWalletConfirmScreenState
                                 },
                                 child: Text(
                                   'Resend code',
-                                  style: WmTypography.button
-                                      .copyWith(color: colors.primary),
+                                  style: WmTypography.button.copyWith(
+                                    color: colors.primary,
+                                  ),
                                 ),
                               ),
                       ),
@@ -347,8 +349,9 @@ class _AddToWalletConfirmScreenState
                   label: 'Cancel',
                   variant: WmButtonVariant.text,
                   fullWidth: false,
-                  onPressed:
-                      _isSubmitting ? null : () => Navigator.of(context).pop(),
+                  onPressed: _isSubmitting
+                      ? null
+                      : () => Navigator.of(context).pop(),
                 ),
               ),
             ],

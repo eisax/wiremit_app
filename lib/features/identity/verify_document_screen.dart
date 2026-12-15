@@ -1,11 +1,13 @@
 import 'dart:io';
 import 'dart:typed_data';
+
 import 'package:camera/camera.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:wm_ui/wm_ui.dart';
+
 import '../../core/providers.dart';
 import '../../core/validators.dart';
 import '../../core/wm_page_route.dart';
@@ -146,7 +148,9 @@ class _VerifyDocumentScreenState extends ConsumerState<VerifyDocumentScreen> {
         );
       }
 
-      final path = await ref.read(cryptoStorageProvider).writeEncryptedBytes(
+      final path = await ref
+          .read(cryptoStorageProvider)
+          .writeEncryptedBytes(
             fileName: 'doc_${_docType.name}',
             plainBytes: bytes,
           );
@@ -191,7 +195,8 @@ class _VerifyDocumentScreenState extends ConsumerState<VerifyDocumentScreen> {
         return;
       }
 
-      final bytes = file.bytes ??
+      final bytes =
+          file.bytes ??
           (file.path != null ? await File(file.path!).readAsBytes() : null);
       if (bytes == null) {
         if (mounted) {
@@ -200,7 +205,9 @@ class _VerifyDocumentScreenState extends ConsumerState<VerifyDocumentScreen> {
         return;
       }
 
-      final path = await ref.read(cryptoStorageProvider).writeEncryptedBytes(
+      final path = await ref
+          .read(cryptoStorageProvider)
+          .writeEncryptedBytes(
             fileName: 'doc_${_docType.name}',
             plainBytes: bytes,
           );
@@ -307,8 +314,9 @@ class _VerifyDocumentScreenState extends ConsumerState<VerifyDocumentScreen> {
                           const SizedBox(height: WmSpacing.md),
                           Text(
                             _errorText!,
-                            style: WmTypography.caption
-                                .copyWith(color: colors.error),
+                            style: WmTypography.caption.copyWith(
+                              color: colors.error,
+                            ),
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -417,15 +425,19 @@ class _VerifyDocumentScreenState extends ConsumerState<VerifyDocumentScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.videocam_off_outlined,
-                  size: 32, color: colors.textSecondary),
+              Icon(
+                Icons.videocam_off_outlined,
+                size: 32,
+                color: colors.textSecondary,
+              ),
               const SizedBox(height: WmSpacing.sm),
               Text(
                 _permissionPermanentlyDenied
                     ? 'Camera permission is permanently denied.'
                     : 'Camera permission is needed to scan your document.',
-                style:
-                    WmTypography.caption.copyWith(color: colors.textSecondary),
+                style: WmTypography.caption.copyWith(
+                  color: colors.textSecondary,
+                ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: WmSpacing.sm),
@@ -453,11 +465,7 @@ class _VerifyDocumentScreenState extends ConsumerState<VerifyDocumentScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            Icons.badge_outlined,
-            size: 36,
-            color: colors.textSecondary,
-          ),
+          Icon(Icons.badge_outlined, size: 36, color: colors.textSecondary),
           const SizedBox(height: WmSpacing.xs),
           Text(
             _cameraUnavailable
@@ -472,8 +480,8 @@ class _VerifyDocumentScreenState extends ConsumerState<VerifyDocumentScreen> {
   }
 
   String _docLabel(DocumentType type) => switch (type) {
-        DocumentType.passport => 'Passport',
-        DocumentType.nationalId => 'National ID',
-        DocumentType.licence => 'Licence',
-      };
+    DocumentType.passport => 'Passport',
+    DocumentType.nationalId => 'National ID',
+    DocumentType.licence => 'Licence',
+  };
 }

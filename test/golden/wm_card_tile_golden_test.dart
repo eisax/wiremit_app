@@ -3,8 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wm_ui/wm_ui.dart';
 
 void main() {
-  testWidgets('WmCardTile matches golden in light and dark themes',
-      (tester) async {
+  testWidgets('WmCardTile matches golden in light and dark themes', (
+    tester,
+  ) async {
     Widget buildHarness(ThemeData theme) {
       return MaterialApp(
         debugShowCheckedModeBanner: false,

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 import '../tokens/wm_colors.dart';
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_typography.dart';
-
 
 class WmCodeInput extends StatefulWidget {
   const WmCodeInput({
@@ -47,8 +47,9 @@ class _WmCodeInputState extends State<WmCodeInput> {
 
   void _handleTextChanged(String raw) {
     final digits = raw.replaceAll(RegExp(r'\D'), '');
-    final clamped =
-        digits.length > widget.length ? digits.substring(0, widget.length) : digits;
+    final clamped = digits.length > widget.length
+        ? digits.substring(0, widget.length)
+        : digits;
     if (clamped != _controller.text) {
       _controller.value = TextEditingValue(
         text: clamped,
@@ -111,14 +112,15 @@ class _WmCodeInputState extends State<WmCodeInput> {
                   children: List.generate(widget.length, (index) {
                     final char = index < code.length ? code[index] : '';
                     final isCurrent =
-                        _focusNode.hasFocus && index == code.length.clamp(0, widget.length - 1);
+                        _focusNode.hasFocus &&
+                        index == code.length.clamp(0, widget.length - 1);
                     final borderColor = hasError
                         ? colors.error
                         : isCurrent
-                            ? colors.primary
-                            : char.isNotEmpty
-                                ? colors.textPrimary
-                                : colors.border;
+                        ? colors.primary
+                        : char.isNotEmpty
+                        ? colors.textPrimary
+                        : colors.border;
 
                     return Expanded(
                       child: Container(

@@ -60,15 +60,14 @@ class _FakeDashboardRepository implements DashboardRepository {
 }
 
 void main() {
-  testWidgets('Dashboard shows error state and recovers on retry',
-      (tester) async {
+  testWidgets('Dashboard shows error state and recovers on retry', (
+    tester,
+  ) async {
     final repo = _FakeDashboardRepository(shouldFail: true);
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [
-          dashboardRepositoryProvider.overrideWithValue(repo),
-        ],
+        overrides: [dashboardRepositoryProvider.overrideWithValue(repo)],
         child: MaterialApp(
           theme: WmTheme.light(),
           home: HomeScreen(
@@ -93,8 +92,9 @@ void main() {
     expect(find.text('Tariro M.'), findsOneWidget);
   });
 
-  testWidgets('Dashboard renders cleanly at 200% text scale on 360px width',
-      (tester) async {
+  testWidgets('Dashboard renders cleanly at 200% text scale on 360px width', (
+    tester,
+  ) async {
     final repo = _FakeDashboardRepository();
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -102,15 +102,12 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [
-          dashboardRepositoryProvider.overrideWithValue(repo),
-        ],
+        overrides: [dashboardRepositoryProvider.overrideWithValue(repo)],
         child: MaterialApp(
           theme: WmTheme.light(),
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context).copyWith(
-              textScaler: const TextScaler.linear(2.0),
-            ),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(2.0)),
             child: child!,
           ),
           home: HomeScreen(

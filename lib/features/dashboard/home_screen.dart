@@ -1,8 +1,10 @@
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wm_ui/wm_ui.dart';
+
 import '../../core/formatters.dart';
 import '../../core/providers.dart';
 import '../../domain/models.dart';
@@ -61,10 +63,7 @@ class HomeScreen extends ConsumerWidget {
                   onAction: onOpenCard,
                 ),
                 const SizedBox(height: WmSpacing.sm),
-                _DashboardCardRow(
-                  card: data.card,
-                  onTap: onOpenCard,
-                ),
+                _DashboardCardRow(card: data.card, onTap: onOpenCard),
                 const SizedBox(height: WmSpacing.xl),
                 _SectionHeader(
                   title: 'Recent activity',
@@ -72,7 +71,9 @@ class HomeScreen extends ConsumerWidget {
                   onAction: onSeeAllActivity,
                 ),
                 const SizedBox(height: WmSpacing.sm),
-                ...data.activities.take(3).map(
+                ...data.activities
+                    .take(3)
+                    .map(
                       (item) => WmListRow(
                         leadingWidget: SvgPicture.asset(
                           item.kind == ActivityKind.wallet
@@ -87,8 +88,10 @@ class HomeScreen extends ConsumerWidget {
                         ),
                         title: item.recipientName,
                         subtitle: item.timestampLabel,
-                        trailingAmount:
-                            WmFormatters.currency(item.currency, item.amount),
+                        trailingAmount: WmFormatters.currency(
+                          item.currency,
+                          item.amount,
+                        ),
                         statusLabel: _statusLabel(item.status),
                         statusKind: _statusKind(item.status),
                       ),
@@ -141,9 +144,7 @@ class _HeaderRow extends StatelessWidget {
               ),
               Text(
                 customer.firstName,
-                style: WmTypography.title.copyWith(
-                  color: colors.textPrimary,
-                ),
+                style: WmTypography.title.copyWith(color: colors.textPrimary),
               ),
             ],
           ),
@@ -257,9 +258,7 @@ class _BalanceCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           'Available balance',
-                          style: WmTypography.heading.copyWith(
-                            color: fgColor,
-                          ),
+                          style: WmTypography.heading.copyWith(color: fgColor),
                         ),
                       ),
                       Material(
@@ -282,8 +281,7 @@ class _BalanceCard extends StatelessWidget {
                                 BlendMode.srcIn,
                               ),
                             ),
-                            tooltip:
-                                isHidden ? 'Show balance' : 'Hide balance',
+                            tooltip: isHidden ? 'Show balance' : 'Hide balance',
                           ),
                         ),
                       ),
@@ -320,10 +318,7 @@ class _BalanceCard extends StatelessWidget {
 }
 
 class _IdentityBanner extends StatelessWidget {
-  const _IdentityBanner({
-    required this.status,
-    required this.onStart,
-  });
+  const _IdentityBanner({required this.status, required this.onStart});
 
   final IdentityStatus status;
   final VoidCallback onStart;
@@ -334,26 +329,26 @@ class _IdentityBanner extends StatelessWidget {
 
     final (icon, text, chipLabel, chipKind, showStart) = switch (status) {
       IdentityStatus.notStarted => (
-          Icons.verified_user_outlined,
-          'Verify your identity to unlock your card',
-          null,
-          null,
-          true,
-        ),
+        Icons.verified_user_outlined,
+        'Verify your identity to unlock your card',
+        null,
+        null,
+        true,
+      ),
       IdentityStatus.inReview => (
-          Icons.hourglass_top_outlined,
-          'Identity verification',
-          'In review',
-          WmStatusKind.pending,
-          false,
-        ),
+        Icons.hourglass_top_outlined,
+        'Identity verification',
+        'In review',
+        WmStatusKind.pending,
+        false,
+      ),
       IdentityStatus.verified => (
-          Icons.check_circle_outline,
-          'Identity verification',
-          'Verified',
-          WmStatusKind.active,
-          false,
-        ),
+        Icons.check_circle_outline,
+        'Identity verification',
+        'Verified',
+        WmStatusKind.active,
+        false,
+      ),
     };
 
     return CustomPaint(
@@ -420,10 +415,7 @@ class _IdentityBanner extends StatelessWidget {
 }
 
 class _DottedBorderPainter extends CustomPainter {
-  _DottedBorderPainter({
-    required this.color,
-    required this.radius,
-  });
+  _DottedBorderPainter({required this.color, required this.radius});
 
   final Color color;
   final double radius;
@@ -501,10 +493,7 @@ class _SectionHeader extends StatelessWidget {
 }
 
 class _DashboardCardRow extends StatelessWidget {
-  const _DashboardCardRow({
-    required this.card,
-    required this.onTap,
-  });
+  const _DashboardCardRow({required this.card, required this.onTap});
 
   final WiremitCard card;
   final VoidCallback onTap;
@@ -610,7 +599,11 @@ class _DashboardSkeleton extends StatelessWidget {
       children: const [
         Row(
           children: [
-            WmSkeleton(width: 44, height: 44, borderRadius: BorderRadius.all(Radius.circular(22))),
+            WmSkeleton(
+              width: 44,
+              height: 44,
+              borderRadius: BorderRadius.all(Radius.circular(22)),
+            ),
             SizedBox(width: WmSpacing.md),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -623,13 +616,22 @@ class _DashboardSkeleton extends StatelessWidget {
           ],
         ),
         SizedBox(height: WmSpacing.lg),
-        WmSkeleton(height: 132, borderRadius: BorderRadius.all(Radius.circular(12))),
+        WmSkeleton(
+          height: 132,
+          borderRadius: BorderRadius.all(Radius.circular(12)),
+        ),
         SizedBox(height: WmSpacing.lg),
-        WmSkeleton(height: 60, borderRadius: BorderRadius.all(Radius.circular(12))),
+        WmSkeleton(
+          height: 60,
+          borderRadius: BorderRadius.all(Radius.circular(12)),
+        ),
         SizedBox(height: WmSpacing.xl),
         WmSkeleton(width: 120, height: 20),
         SizedBox(height: WmSpacing.sm),
-        WmSkeleton(height: 76, borderRadius: BorderRadius.all(Radius.circular(12))),
+        WmSkeleton(
+          height: 76,
+          borderRadius: BorderRadius.all(Radius.circular(12)),
+        ),
         SizedBox(height: WmSpacing.xl),
         WmSkeleton(width: 140, height: 20),
         SizedBox(height: WmSpacing.sm),
@@ -642,10 +644,7 @@ class _DashboardSkeleton extends StatelessWidget {
 }
 
 class _DashboardError extends StatelessWidget {
-  const _DashboardError({
-    required this.message,
-    required this.onRetry,
-  });
+  const _DashboardError({required this.message, required this.onRetry});
 
   final String message;
   final VoidCallback onRetry;
@@ -673,11 +672,7 @@ class _DashboardError extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: WmSpacing.xl),
-            WmButton(
-              label: 'Try again',
-              onPressed: onRetry,
-              fullWidth: false,
-            ),
+            WmButton(label: 'Try again', onPressed: onRetry, fullWidth: false),
           ],
         ),
       ),
@@ -686,15 +681,15 @@ class _DashboardError extends StatelessWidget {
 }
 
 String _statusLabel(ActivityStatus status) => switch (status) {
-      ActivityStatus.pending => 'Pending',
-      ActivityStatus.paid => 'Paid',
-      ActivityStatus.failed => 'Failed',
-      ActivityStatus.cancelled => 'Cancelled',
-    };
+  ActivityStatus.pending => 'Pending',
+  ActivityStatus.paid => 'Paid',
+  ActivityStatus.failed => 'Failed',
+  ActivityStatus.cancelled => 'Cancelled',
+};
 
 WmStatusKind _statusKind(ActivityStatus status) => switch (status) {
-      ActivityStatus.pending => WmStatusKind.pending,
-      ActivityStatus.paid => WmStatusKind.paid,
-      ActivityStatus.failed => WmStatusKind.failed,
-      ActivityStatus.cancelled => WmStatusKind.cancelled,
-    };
+  ActivityStatus.pending => WmStatusKind.pending,
+  ActivityStatus.paid => WmStatusKind.paid,
+  ActivityStatus.failed => WmStatusKind.failed,
+  ActivityStatus.cancelled => WmStatusKind.cancelled,
+};

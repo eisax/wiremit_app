@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wm_ui/wm_ui.dart';
+
 import '../../core/formatters.dart';
 import '../../core/providers.dart';
 import '../../domain/models.dart';
@@ -22,9 +23,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
     final dashboardAsync = ref.watch(dashboardProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Activity'),
-      ),
+      appBar: AppBar(title: const Text('Activity')),
       body: dashboardAsync.when(
         loading: () => ListView.separated(
           padding: const EdgeInsets.all(WmSpacing.screenPadding),
@@ -40,12 +39,15 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
               children: [
                 Text(
                   'Could not load activity',
-                  style: WmTypography.heading.copyWith(color: colors.textPrimary),
+                  style: WmTypography.heading.copyWith(
+                    color: colors.textPrimary,
+                  ),
                 ),
                 const SizedBox(height: WmSpacing.md),
                 WmButton(
                   label: 'Retry',
-                  onPressed: () => ref.read(dashboardProvider.notifier).refresh(),
+                  onPressed: () =>
+                      ref.read(dashboardProvider.notifier).refresh(),
                   fullWidth: false,
                 ),
               ],
@@ -56,8 +58,8 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
           final filtered = _filter == null
               ? data.activities
               : data.activities
-                  .where((item) => item.status == _filter)
-                  .toList(growable: false);
+                    .where((item) => item.status == _filter)
+                    .toList(growable: false);
 
           return Column(
             children: [
@@ -85,7 +87,8 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
                     _FilterChip(
                       label: 'Paid',
                       selected: _filter == ActivityStatus.paid,
-                      onTap: () => setState(() => _filter = ActivityStatus.paid),
+                      onTap: () =>
+                          setState(() => _filter = ActivityStatus.paid),
                     ),
                     const SizedBox(width: WmSpacing.sm),
                     _FilterChip(
@@ -109,8 +112,9 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
                     ? Center(
                         child: Text(
                           'No matching activity items.',
-                          style: WmTypography.body
-                              .copyWith(color: colors.textSecondary),
+                          style: WmTypography.body.copyWith(
+                            color: colors.textSecondary,
+                          ),
                         ),
                       )
                     : ListView.builder(

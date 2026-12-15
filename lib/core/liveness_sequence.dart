@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import '../domain/models.dart';
 
 enum LivenessOutcome { inProgress, passed, failed, timedOut }
@@ -65,10 +66,8 @@ class LivenessState {
 /// Generates a randomized order of 4 guided checks, tracks pose-hold progress,
 /// enforces a per-session timeout, and supports deterministic failure testing.
 class LivenessSequenceController {
-  LivenessSequenceController({
-    int? seed,
-    this.timeoutSeconds = 30,
-  }) : _random = Random(seed);
+  LivenessSequenceController({int? seed, this.timeoutSeconds = 30})
+    : _random = Random(seed);
 
   final Random _random;
   final int timeoutSeconds;
@@ -131,23 +130,16 @@ class LivenessSequenceController {
       return state.copyWith(
         holdProgress: 1.0,
         outcome: LivenessOutcome.failed,
-        failureReason:
-            'We could not confirm movement in good light. Remove glasses or hats and try again.',
+        failureReason: 'We could not confirm movement in good light. Remove glasses or hats and try again.',
       );
     }
 
     final nextIndex = state.currentIndex + 1;
     if (nextIndex >= state.steps.length) {
-      return state.copyWith(
-        holdProgress: 1.0,
-        outcome: LivenessOutcome.passed,
-      );
+      return state.copyWith(holdProgress: 1.0, outcome: LivenessOutcome.passed);
     }
 
-    return state.copyWith(
-      currentIndex: nextIndex,
-      holdProgress: 0.0,
-    );
+    return state.copyWith(currentIndex: nextIndex, holdProgress: 0.0);
   }
 
   /// Decrements the session timer by 1 second; transitions to [LivenessOutcome.timedOut] at 0.

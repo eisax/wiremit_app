@@ -1,8 +1,10 @@
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wm_ui/wm_ui.dart';
+
 import '../data/repositories/dashboard_repository.dart';
 import '../domain/models.dart';
 import 'crypto_storage.dart';
@@ -75,8 +77,8 @@ class DebugSettingsNotifier extends Notifier<DebugSettings> {
 
 final debugSettingsProvider =
     NotifierProvider<DebugSettingsNotifier, DebugSettings>(
-  DebugSettingsNotifier.new,
-);
+      DebugSettingsNotifier.new,
+    );
 
 final preferencesServiceProvider = Provider<PreferencesService>(
   (ref) => PreferencesService(),
@@ -188,9 +190,7 @@ class DashboardNotifier extends AsyncNotifier<DashboardData> {
     final current = state.valueOrNull;
     if (current == null) return;
     state = AsyncValue.data(
-      current.copyWith(
-        card: current.card.copyWith(walletStatus: walletStatus),
-      ),
+      current.copyWith(card: current.card.copyWith(walletStatus: walletStatus)),
     );
   }
 
@@ -207,5 +207,5 @@ class DashboardNotifier extends AsyncNotifier<DashboardData> {
 
 final dashboardProvider =
     AsyncNotifierProvider<DashboardNotifier, DashboardData>(
-  DashboardNotifier.new,
-);
+      DashboardNotifier.new,
+    );

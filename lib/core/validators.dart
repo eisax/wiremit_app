@@ -1,7 +1,12 @@
 /// Shared validation rules for OTP and document uploads.
 abstract final class WmValidators {
   static const int maxDocumentBytes = 5 * 1024 * 1024; // 5 MB
-  static const Set<String> allowedDocumentExtensions = {'jpg', 'jpeg', 'png', 'pdf'};
+  static const Set<String> allowedDocumentExtensions = {
+    'jpg',
+    'jpeg',
+    'png',
+    'pdf',
+  };
 
   /// Validates a 6-digit wallet provisioning OTP.
   ///

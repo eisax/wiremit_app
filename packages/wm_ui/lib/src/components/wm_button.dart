@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+
 import '../tokens/wm_colors.dart';
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_typography.dart';
 
 enum WmButtonVariant { primary, secondary, text }
-
 
 class WmButton extends StatelessWidget {
   const WmButton({
@@ -73,89 +73,89 @@ class WmButton extends StatelessWidget {
 
     final Widget button = switch (variant) {
       WmButtonVariant.primary => FilledButton(
-          onPressed: effectiveOnPressed,
-          style: ButtonStyle(
-            minimumSize: WidgetStateProperty.all(minSize),
-            padding: WidgetStateProperty.all(
-              const EdgeInsets.symmetric(
-                horizontal: WmSpacing.xl,
-                vertical: WmSpacing.md,
-              ),
+        onPressed: effectiveOnPressed,
+        style: ButtonStyle(
+          minimumSize: WidgetStateProperty.all(minSize),
+          padding: WidgetStateProperty.all(
+            const EdgeInsets.symmetric(
+              horizontal: WmSpacing.xl,
+              vertical: WmSpacing.md,
             ),
-            shape: WidgetStateProperty.all(
-              RoundedRectangleBorder(borderRadius: WmRadius.pillBorder),
-            ),
-            animationDuration: motionDuration,
-            backgroundColor: WidgetStateProperty.resolveWith((states) {
-              if (states.contains(WidgetState.disabled)) {
-                return colors.surfaceVariant;
-              }
-              if (states.contains(WidgetState.pressed)) {
-                return colors.primaryPressed;
-              }
-              return colors.primary;
-            }),
-            foregroundColor: WidgetStateProperty.resolveWith((states) {
-              if (states.contains(WidgetState.disabled)) {
-                return colors.textSecondary;
-              }
-              return colors.onPrimary;
-            }),
           ),
-          child: child,
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(borderRadius: WmRadius.pillBorder),
+          ),
+          animationDuration: motionDuration,
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
+              return colors.surfaceVariant;
+            }
+            if (states.contains(WidgetState.pressed)) {
+              return colors.primaryPressed;
+            }
+            return colors.primary;
+          }),
+          foregroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
+              return colors.textSecondary;
+            }
+            return colors.onPrimary;
+          }),
         ),
+        child: child,
+      ),
       WmButtonVariant.secondary => OutlinedButton(
-          onPressed: effectiveOnPressed,
-          style: ButtonStyle(
-            minimumSize: WidgetStateProperty.all(minSize),
-            padding: WidgetStateProperty.all(
-              const EdgeInsets.symmetric(
-                horizontal: WmSpacing.xl,
-                vertical: WmSpacing.md,
-              ),
+        onPressed: effectiveOnPressed,
+        style: ButtonStyle(
+          minimumSize: WidgetStateProperty.all(minSize),
+          padding: WidgetStateProperty.all(
+            const EdgeInsets.symmetric(
+              horizontal: WmSpacing.xl,
+              vertical: WmSpacing.md,
             ),
-            shape: WidgetStateProperty.all(
-              RoundedRectangleBorder(borderRadius: WmRadius.pillBorder),
-            ),
-            animationDuration: motionDuration,
-            side: WidgetStateProperty.resolveWith((states) {
-              if (states.contains(WidgetState.disabled)) {
-                return BorderSide(color: colors.border.withValues(alpha: 0.5));
-              }
-              return BorderSide(color: colors.border, width: 1.5);
-            }),
-            foregroundColor: WidgetStateProperty.resolveWith((states) {
-              if (states.contains(WidgetState.disabled)) {
-                return colors.textSecondary;
-              }
-              return colors.textPrimary;
-            }),
           ),
-          child: child,
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(borderRadius: WmRadius.pillBorder),
+          ),
+          animationDuration: motionDuration,
+          side: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
+              return BorderSide(color: colors.border.withValues(alpha: 0.5));
+            }
+            return BorderSide(color: colors.border, width: 1.5);
+          }),
+          foregroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
+              return colors.textSecondary;
+            }
+            return colors.textPrimary;
+          }),
         ),
+        child: child,
+      ),
       WmButtonVariant.text => TextButton(
-          onPressed: effectiveOnPressed,
-          style: ButtonStyle(
-            minimumSize: WidgetStateProperty.all(minSize),
-            padding: WidgetStateProperty.all(
-              const EdgeInsets.symmetric(
-                horizontal: WmSpacing.lg,
-                vertical: WmSpacing.sm,
-              ),
+        onPressed: effectiveOnPressed,
+        style: ButtonStyle(
+          minimumSize: WidgetStateProperty.all(minSize),
+          padding: WidgetStateProperty.all(
+            const EdgeInsets.symmetric(
+              horizontal: WmSpacing.lg,
+              vertical: WmSpacing.sm,
             ),
-            shape: WidgetStateProperty.all(
-              RoundedRectangleBorder(borderRadius: WmRadius.pillBorder),
-            ),
-            animationDuration: motionDuration,
-            foregroundColor: WidgetStateProperty.resolveWith((states) {
-              if (states.contains(WidgetState.disabled)) {
-                return colors.textSecondary;
-              }
-              return colors.primary;
-            }),
           ),
-          child: child,
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(borderRadius: WmRadius.pillBorder),
+          ),
+          animationDuration: motionDuration,
+          foregroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
+              return colors.textSecondary;
+            }
+            return colors.primary;
+          }),
         ),
+        child: child,
+      ),
     };
 
     return Semantics(

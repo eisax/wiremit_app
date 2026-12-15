@@ -1,9 +1,10 @@
 import 'dart:convert';
 import 'dart:math';
+
 import 'package:flutter/services.dart';
+
 import '../../domain/models.dart';
 import '../dtos/dashboard_dto.dart';
-
 
 abstract interface class DashboardRepository {
   Future<DashboardData> fetchDashboard({bool simulateFailure = false});
@@ -81,11 +82,12 @@ class MockDashboardRepository implements DashboardRepository {
       final daysAgo = (index ~/ 4) + 1;
       final hour = (8 + rng.nextInt(12)).toString().padLeft(2, '0');
       final minute = (rng.nextInt(60)).toString().padLeft(2, '0');
-      final dateLabel = daysAgo == 1 ? 'Yesterday, $hour:$minute' : '${daysAgo}d ago, $hour:$minute';
+      final dateLabel = daysAgo == 1
+          ? 'Yesterday, $hour:$minute'
+          : '${daysAgo}d ago, $hour:$minute';
       final amount = (15 + rng.nextInt(480)) + (rng.nextInt(100) / 100);
       final status = _statuses[rng.nextInt(_statuses.length)];
-      final kind =
-          index % 4 == 0 ? ActivityKind.wallet : ActivityKind.transfer;
+      final kind = index % 4 == 0 ? ActivityKind.wallet : ActivityKind.transfer;
 
       return ActivityItem(
         id: 'act_${index.toString().padLeft(4, '0')}',

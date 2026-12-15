@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wm_ui/wm_ui.dart';
+
 import '../../core/wm_page_route.dart';
 import '../identity/verify_document_screen.dart';
 import '../wallet/card_details_screen.dart';
@@ -20,19 +21,13 @@ class _ShellScaffoldState extends State<ShellScaffold> {
   int _tabIndex = 0;
 
   void _openCardFlow() {
-    Navigator.of(context).push(
-      WmPageRoute<void>(
-        builder: (_) => const CardDetailsScreen(),
-      ),
-    );
+    Navigator.of(context)
+        .push(WmPageRoute<void>(builder: (_) => const CardDetailsScreen()));
   }
 
   void _openIdentityFlow() {
-    Navigator.of(context).push(
-      WmPageRoute<void>(
-        builder: (_) => const VerifyDocumentScreen(),
-      ),
-    );
+    Navigator.of(context)
+        .push(WmPageRoute<void>(builder: (_) => const VerifyDocumentScreen()));
   }
 
   @override
@@ -42,15 +37,15 @@ class _ShellScaffoldState extends State<ShellScaffold> {
 
     final Widget activePage = switch (_tabIndex) {
       0 => HomeScreen(
-          key: const ValueKey('tab_home'),
-          onOpenCard: _openCardFlow,
-          onStartIdentity: _openIdentityFlow,
-          onSeeAllActivity: () => setState(() => _tabIndex = 2),
-        ),
+        key: const ValueKey('tab_home'),
+        onOpenCard: _openCardFlow,
+        onStartIdentity: _openIdentityFlow,
+        onSeeAllActivity: () => setState(() => _tabIndex = 2),
+      ),
       1 => const CardDetailsScreen(
-          key: ValueKey('tab_cards'),
-          showBackButton: false,
-        ),
+        key: ValueKey('tab_cards'),
+        showBackButton: false,
+      ),
       2 => const ActivityScreen(key: ValueKey('tab_activity')),
       _ => const ProfileScreen(key: ValueKey('tab_profile')),
     };
@@ -146,10 +141,7 @@ class _ShellScaffoldState extends State<ShellScaffold> {
 }
 
 class _NavSvgIcon extends StatelessWidget {
-  const _NavSvgIcon({
-    required this.asset,
-    required this.color,
-  });
+  const _NavSvgIcon({required this.asset, required this.color});
 
   final String asset;
   final Color color;

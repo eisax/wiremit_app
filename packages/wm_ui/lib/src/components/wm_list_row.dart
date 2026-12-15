@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+
 import '../tokens/wm_colors.dart';
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_typography.dart';
 import 'wm_status_chip.dart';
-
 
 class WmListRow extends StatelessWidget {
   const WmListRow({
@@ -54,7 +54,8 @@ class WmListRow extends StatelessWidget {
                   color: colors.surfaceVariant,
                   shape: BoxShape.circle,
                 ),
-                child: leadingWidget ??
+                child:
+                    leadingWidget ??
                     (leadingIcon != null
                         ? Icon(leadingIcon, size: 22, color: colors.textPrimary)
                         : Text(

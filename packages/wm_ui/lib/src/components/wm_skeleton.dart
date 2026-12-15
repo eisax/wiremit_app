@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../tokens/wm_colors.dart';
 import '../tokens/wm_layout.dart';
-
 
 class WmSkeleton extends StatefulWidget {
   const WmSkeleton({
@@ -66,10 +66,7 @@ class _WmSkeletonState extends State<WmSkeleton>
         return Container(
           width: widget.width,
           height: widget.height,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: radius,
-          ),
+          decoration: BoxDecoration(color: color, borderRadius: radius),
         );
       },
     );

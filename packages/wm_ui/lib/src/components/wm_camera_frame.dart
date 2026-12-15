@@ -1,9 +1,10 @@
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+
 import '../tokens/wm_colors.dart';
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_typography.dart';
-
 
 class WmDocumentCameraFrame extends StatelessWidget {
   const WmDocumentCameraFrame({
@@ -77,7 +78,11 @@ class _CornerBracketsPainter extends CustomPainter {
     canvas.drawLine(Offset(size.width, 0), Offset(size.width, len), paint);
     // Bottom-left
     canvas.drawLine(Offset(0, size.height), Offset(len, size.height), paint);
-    canvas.drawLine(Offset(0, size.height), Offset(0, size.height - len), paint);
+    canvas.drawLine(
+      Offset(0, size.height),
+      Offset(0, size.height - len),
+      paint,
+    );
     // Bottom-right
     canvas.drawLine(
       Offset(size.width, size.height),
@@ -124,10 +129,7 @@ class WmLivenessOvalFrame extends StatelessWidget {
             child: SizedBox(
               width: 224,
               height: 284,
-              child: ColoredBox(
-                color: colors.surfaceVariant,
-                child: preview,
-              ),
+              child: ColoredBox(color: colors.surfaceVariant, child: preview),
             ),
           ),
           TweenAnimationBuilder<double>(
@@ -213,13 +215,13 @@ class WmTipChip extends StatelessWidget {
     final bg = isChecked
         ? colors.successContainer
         : isActive
-            ? colors.textPrimary
-            : colors.surface;
+        ? colors.textPrimary
+        : colors.surface;
     final fg = isChecked
         ? colors.onSuccessContainer
         : isActive
-            ? colors.surface
-            : colors.textSecondary;
+        ? colors.surface
+        : colors.textSecondary;
 
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -233,8 +235,8 @@ class WmTipChip extends StatelessWidget {
           color: isChecked
               ? colors.success
               : isActive
-                  ? colors.textPrimary
-                  : colors.border,
+              ? colors.textPrimary
+              : colors.border,
         ),
       ),
       child: Row(

@@ -1,9 +1,11 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:wm_ui/wm_ui.dart';
+
 import '../../core/providers.dart';
 import '../../core/wm_page_route.dart';
 import '../../domain/models.dart';
@@ -11,10 +13,7 @@ import 'add_to_wallet_confirm_screen.dart';
 
 /// Screen 2: Card details (Flow A).
 class CardDetailsScreen extends ConsumerStatefulWidget {
-  const CardDetailsScreen({
-    super.key,
-    this.showBackButton = true,
-  });
+  const CardDetailsScreen({super.key, this.showBackButton = true});
 
   final bool showBackButton;
 
@@ -70,7 +69,8 @@ class _CardDetailsScreenState extends ConsumerState<CardDetailsScreen>
 
     var authenticated = false;
     try {
-      final canCheck = await _localAuth.canCheckBiometrics ||
+      final canCheck =
+          await _localAuth.canCheckBiometrics ||
           await _localAuth.isDeviceSupported();
       if (canCheck) {
         authenticated = await _localAuth.authenticate(
@@ -327,8 +327,9 @@ class _CardDetailsScreenState extends ConsumerState<CardDetailsScreen>
                       ? 'Add your Wiremit Visa to Apple Pay'
                       : 'Add your Wiremit Visa to Google Pay',
                   textAlign: TextAlign.center,
-                  style:
-                      WmTypography.caption.copyWith(color: colors.textSecondary),
+                  style: WmTypography.caption.copyWith(
+                    color: colors.textSecondary,
+                  ),
                 ),
               ] else ...[
                 Container(
@@ -372,7 +373,9 @@ class _CardDetailsScreenState extends ConsumerState<CardDetailsScreen>
                 children: [
                   Text(
                     'Status',
-                    style: WmTypography.body.copyWith(color: colors.textPrimary),
+                    style: WmTypography.body.copyWith(
+                      color: colors.textPrimary,
+                    ),
                   ),
                   WmStatusChip(
                     label: card.isFrozen ? 'Frozen' : 'Active',
@@ -388,9 +391,8 @@ class _CardDetailsScreenState extends ConsumerState<CardDetailsScreen>
                   style: WmTypography.body.copyWith(color: colors.textPrimary),
                 ),
                 value: card.contactlessEnabled,
-                onChanged: (val) => ref
-                    .read(dashboardProvider.notifier)
-                    .toggleContactless(val),
+                onChanged: (val) =>
+                    ref.read(dashboardProvider.notifier).toggleContactless(val),
               ),
               SwitchListTile.adaptive(
                 contentPadding: EdgeInsets.zero,

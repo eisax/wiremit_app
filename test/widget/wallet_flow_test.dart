@@ -30,49 +30,51 @@ void main() {
     identityStatus: IdentityStatus.notStarted,
   );
 
-  testWidgets('Wallet confirm rejects 000000 and succeeds with valid 6-digit OTP',
-      (tester) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          dashboardRepositoryProvider.overrideWithValue(
-            MockDashboardRepository(simulatedDelay: Duration.zero),
-          ),
-        ],
-        child: MaterialApp(
-          theme: WmTheme.light(),
-          home: const AddToWalletConfirmScreen(
-            card: card,
-            customer: customer,
-            platform: WmWalletPlatform.apple,
+  testWidgets(
+    'Wallet confirm rejects 000000 and succeeds with valid 6-digit OTP',
+    (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            dashboardRepositoryProvider.overrideWithValue(
+              MockDashboardRepository(simulatedDelay: Duration.zero),
+            ),
+          ],
+          child: MaterialApp(
+            theme: WmTheme.light(),
+            home: const AddToWalletConfirmScreen(
+              card: card,
+              customer: customer,
+              platform: WmWalletPlatform.apple,
+            ),
           ),
         ),
-      ),
-    );
+      );
 
-    await tester.enterText(
-      find.byKey(const Key('wm_code_input_field')),
-      '000000',
-    );
-    await tester.tap(find.byType(Checkbox));
-    await tester.pump();
+      await tester.enterText(
+        find.byKey(const Key('wm_code_input_field')),
+        '000000',
+      );
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
 
-    await tester.tap(find.text('Verify and add card'));
-    await tester.pump();
-    expect(
-      find.text('That code is not valid. Check the SMS and try again.'),
-      findsOneWidget,
-    );
+      await tester.tap(find.text('Verify and add card'));
+      await tester.pump();
+      expect(
+        find.text('That code is not valid. Check the SMS and try again.'),
+        findsOneWidget,
+      );
 
-    await tester.enterText(
-      find.byKey(const Key('wm_code_input_field')),
-      '481920',
-    );
-    await tester.pump();
-    await tester.tap(find.text('Verify and add card'));
-    await tester.pump(const Duration(seconds: 1));
-    await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('wm_code_input_field')),
+        '481920',
+      );
+      await tester.pump();
+      await tester.tap(find.text('Verify and add card'));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Added to Apple Wallet'), findsOneWidget);
-  });
+      expect(find.text('Added to Apple Wallet'), findsOneWidget);
+    },
+  );
 }

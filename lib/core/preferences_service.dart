@@ -5,7 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 /// across app launches.
 class PreferencesService {
   PreferencesService({FlutterSecureStorage? storage})
-      : _storage = storage ?? const FlutterSecureStorage();
+    : _storage = storage ?? const FlutterSecureStorage();
 
   static const _themeKey = 'wm_theme_mode';
   static const _hideBalanceKey = 'wm_hide_balance';

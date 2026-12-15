@@ -171,8 +171,9 @@ class _ComponentGalleryScreenState extends State<ComponentGalleryScreen> {
                     preview: Center(
                       child: Text(
                         'Camera preview',
-                        style: WmTypography.caption
-                            .copyWith(color: colors.textSecondary),
+                        style: WmTypography.caption.copyWith(
+                          color: colors.textSecondary,
+                        ),
                       ),
                     ),
                   ),
@@ -183,16 +184,15 @@ class _ComponentGalleryScreenState extends State<ComponentGalleryScreen> {
                       preview: Center(
                         child: Text(
                           'Front camera',
-                          style: WmTypography.caption
-                              .copyWith(color: colors.textSecondary),
+                          style: WmTypography.caption.copyWith(
+                            color: colors.textSecondary,
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ]),
-                _Section('Skeleton', [
-                  const WmSkeleton(height: 56),
-                ]),
+                _Section('Skeleton', [const WmSkeleton(height: 56)]),
               ],
             ),
           );

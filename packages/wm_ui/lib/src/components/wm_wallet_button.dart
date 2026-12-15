@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_typography.dart';
 
@@ -21,8 +22,7 @@ class WmWalletButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isApple = platform == WmWalletPlatform.apple;
-    final label =
-        isApple ? 'Add to Apple Wallet' : 'Add to Google Wallet';
+    final label = isApple ? 'Add to Apple Wallet' : 'Add to Google Wallet';
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // Apple Wallet button uses black fill (#000000) with crisp white border in dark mode.
@@ -59,8 +59,9 @@ class WmWalletButton extends StatelessWidget {
                         height: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          valueColor:
-                              AlwaysStoppedAnimation<Color>(Colors.white),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            Colors.white,
+                          ),
                         ),
                       ),
                     )
@@ -111,9 +112,7 @@ class _WalletGlyph extends StatelessWidget {
             Container(height: 3.5, color: const Color(0xFF34C759)),
             Container(height: 3.5, color: const Color(0xFFFFCC00)),
             Container(height: 3.5, color: const Color(0xFFFF3B30)),
-            Expanded(
-              child: Container(color: const Color(0xFF007AFF)),
-            ),
+            Expanded(child: Container(color: const Color(0xFF007AFF))),
           ],
         ),
       );

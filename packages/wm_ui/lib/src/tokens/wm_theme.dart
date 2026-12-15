@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+
 import 'wm_colors.dart';
 import 'wm_layout.dart';
 import 'wm_typography.dart';
@@ -44,7 +45,9 @@ abstract final class WmTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: WmTypography.heading.copyWith(color: colors.textPrimary),
+        titleTextStyle: WmTypography.heading.copyWith(
+          color: colors.textPrimary,
+        ),
       ),
       iconTheme: IconThemeData(
         color: colors.textPrimary,

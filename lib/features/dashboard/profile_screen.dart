@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wm_ui/wm_ui.dart';
+
 import '../../core/providers.dart';
 import '../../core/wm_page_route.dart';
 import '../../domain/models.dart';
@@ -104,9 +105,8 @@ class ProfileScreen extends ConsumerWidget {
               style: WmTypography.body.copyWith(color: colors.textPrimary),
             ),
             value: debug.simulateCardIneligible,
-            onChanged: (val) => ref
-                .read(debugSettingsProvider.notifier)
-                .setCardIneligible(val),
+            onChanged: (val) =>
+                ref.read(debugSettingsProvider.notifier).setCardIneligible(val),
           ),
           const SizedBox(height: WmSpacing.md),
           Text(
@@ -145,16 +145,20 @@ class ProfileScreen extends ConsumerWidget {
           const SizedBox(height: WmSpacing.sm),
           WmSegmentedControl<IdentityStatus>(
             options: IdentityStatus.values,
-            selected: ref.watch(dashboardProvider).valueOrNull?.customer.identityStatus ??
+            selected:
+                ref
+                    .watch(dashboardProvider)
+                    .valueOrNull
+                    ?.customer
+                    .identityStatus ??
                 IdentityStatus.notStarted,
             labelBuilder: (status) => switch (status) {
               IdentityStatus.notStarted => 'Not started',
               IdentityStatus.inReview => 'In review',
               IdentityStatus.verified => 'Verified',
             },
-            onChanged: (status) => ref
-                .read(dashboardProvider.notifier)
-                .setIdentityStatus(status),
+            onChanged: (status) =>
+                ref.read(dashboardProvider.notifier).setIdentityStatus(status),
           ),
         ],
       ),
