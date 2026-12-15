@@ -3,6 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wm_ui/wm_ui.dart';
 import '../../domain/models.dart';
 
+/// Undrawn Screen 1: Card added confirmation screen designed in the Wiremit
+/// design language.
 class CardAddedScreen extends StatelessWidget {
   const CardAddedScreen({
     super.key,

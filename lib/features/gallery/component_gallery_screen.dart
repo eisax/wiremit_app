@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:wm_ui/wm_ui.dart';
 
+/// In-app Component Gallery displaying every wm_ui component in all states,
+/// with an inline Light/Dark theme toggle.
 class ComponentGalleryScreen extends StatefulWidget {
   const ComponentGalleryScreen({super.key});
 
@@ -225,5 +227,3 @@ class _Section extends StatelessWidget {
     );
   }
 }
-
-

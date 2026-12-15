@@ -9,6 +9,7 @@ import '../../core/wm_page_route.dart';
 import '../../domain/models.dart';
 import 'add_to_wallet_confirm_screen.dart';
 
+/// Screen 2: Card details (Flow A).
 class CardDetailsScreen extends ConsumerStatefulWidget {
   const CardDetailsScreen({
     super.key,

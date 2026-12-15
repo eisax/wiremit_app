@@ -7,6 +7,7 @@ import '../../core/formatters.dart';
 import '../../core/providers.dart';
 import '../../domain/models.dart';
 
+/// Screen 1: Dashboard (Flows A & B entry point).
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({
     super.key,

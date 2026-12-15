@@ -8,7 +8,7 @@ import 'activity_screen.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
 
-
+/// Root 4-tab navigation shell matching Screen 1 (Home, Cards, Activity, Profile).
 class ShellScaffold extends StatefulWidget {
   const ShellScaffold({super.key});
 
