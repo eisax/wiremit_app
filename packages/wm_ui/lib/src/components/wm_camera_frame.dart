@@ -1,7 +1,9 @@
 // ignore_for_file: deprecated_member_use, unused_import
 
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+
 import '../tokens/wm_colors.dart';
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_typography.dart';
@@ -78,7 +80,11 @@ class _CornerBracketsPainter extends CustomPainter {
     canvas.drawLine(Offset(size.width, 0), Offset(size.width, len), paint);
     // Bottom-left
     canvas.drawLine(Offset(0, size.height), Offset(len, size.height), paint);
-    canvas.drawLine(Offset(0, size.height), Offset(0, size.height - len), paint);
+    canvas.drawLine(
+      Offset(0, size.height),
+      Offset(0, size.height - len),
+      paint,
+    );
     // Bottom-right
     canvas.drawLine(
       Offset(size.width, size.height),
@@ -125,10 +131,7 @@ class WmLivenessOvalFrame extends StatelessWidget {
             child: SizedBox(
               width: 224,
               height: 284,
-              child: ColoredBox(
-                color: colors.surfaceVariant,
-                child: preview,
-              ),
+              child: ColoredBox(color: colors.surfaceVariant, child: preview),
             ),
           ),
           TweenAnimationBuilder<double>(
@@ -193,4 +196,67 @@ class _OvalProgressPainter extends CustomPainter {
       oldDelegate.progress != progress ||
       oldDelegate.activeColor != activeColor ||
       oldDelegate.trackColor != trackColor;
+}
+
+
+class WmTipChip extends StatelessWidget {
+  const WmTipChip({
+    super.key,
+    required this.label,
+    this.isChecked = false,
+    this.isActive = false,
+  });
+
+  final String label;
+  final bool isChecked;
+  final bool isActive;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.wmColors;
+    final bg = isChecked
+        ? colors.successContainer
+        : isActive
+            ? colors.textPrimary
+            : colors.surface;
+    final fg = isChecked
+        ? colors.onSuccessContainer
+        : isActive
+            ? colors.surface
+            : colors.textSecondary;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: WmSpacing.md,
+        vertical: WmSpacing.xs + 2,
+      ),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: WmRadius.pillBorder,
+        border: Border.all(
+          color: isChecked
+              ? colors.success
+              : isActive
+                  ? colors.textPrimary
+                  : colors.border,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (isChecked) ...[
+            Icon(Icons.check, size: 14, color: fg),
+            const SizedBox(width: WmSpacing.xs),
+          ],
+          Text(
+            label,
+            style: WmTypography.caption.copyWith(
+              color: fg,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
