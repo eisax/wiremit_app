@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 abstract final class WmTypography {
 
   static const String fontFamily = 'Poppins';
-  
+
   static const TextStyle display = TextStyle(
     fontFamily: fontFamily,
     fontSize: 32,
@@ -12,5 +12,13 @@ abstract final class WmTypography {
     fontWeight: FontWeight.w600,
     fontFeatures: [FontFeature.tabularFigures()],
     letterSpacing: -0.5,
+  );
+
+  static const TextStyle title = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 22,
+    height: 28 / 22,
+    fontWeight: FontWeight.w600,
+    letterSpacing: -0.2,
   );
 }
