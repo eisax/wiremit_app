@@ -21,4 +21,11 @@ abstract final class WmTypography {
     fontWeight: FontWeight.w600,
     letterSpacing: -0.2,
   );
+
+  static const TextStyle heading = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 17,
+    height: 24 / 17,
+    fontWeight: FontWeight.w500,
+  );
 }
