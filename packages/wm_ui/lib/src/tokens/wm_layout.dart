@@ -23,3 +23,13 @@ abstract final class WmRadius {
   static final BorderRadius cardBorder = BorderRadius.circular(card);
   static final BorderRadius pillBorder = BorderRadius.circular(pill);
 }
+
+abstract final class WmMotion {
+  static const Duration duration = Duration(milliseconds: 200);
+  static const Curve curve = Curves.easeOut;
+
+  static Duration durationOf(BuildContext context) {
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    return reduce ? Duration.zero : duration;
+  }
+}
