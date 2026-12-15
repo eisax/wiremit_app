@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'wm_colors.dart';
 import 'wm_layout.dart';
 
+
 abstract final class WmTheme {
   static ThemeData light() => _build(Brightness.light, WmColors.light);
   static ThemeData dark() => _build(Brightness.dark, WmColors.dark);
@@ -25,6 +26,7 @@ abstract final class WmTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
+      fontFamily: WmTypography.fontFamily,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: colors.background,
       extensions: [colors],
@@ -41,6 +43,7 @@ abstract final class WmTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
+        titleTextStyle: WmTypography.heading.copyWith(color: colors.textPrimary),
       ),
       iconTheme: IconThemeData(
         color: colors.textPrimary,
@@ -52,6 +55,13 @@ abstract final class WmTheme {
         space: 1,
       ),
       textTheme: TextTheme(
+        displayLarge: WmTypography.display.copyWith(color: colors.textPrimary),
+        headlineMedium: WmTypography.title.copyWith(color: colors.textPrimary),
+        titleMedium: WmTypography.heading.copyWith(color: colors.textPrimary),
+        bodyLarge: WmTypography.body.copyWith(color: colors.textPrimary),
+        bodyMedium: WmTypography.body.copyWith(color: colors.textPrimary),
+        bodySmall: WmTypography.caption.copyWith(color: colors.textSecondary),
+        labelLarge: WmTypography.button.copyWith(color: colors.onPrimary),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
