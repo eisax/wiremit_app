@@ -30,7 +30,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  material_ui: ^1.1.0
   wm_ui:
     path: packages/wm_ui
   flutter_riverpod: ^2.6.1
