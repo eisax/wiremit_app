@@ -65,7 +65,7 @@ class WmColors extends ThemeExtension<WmColors> {
     warning: Color(0xFFFFA400),
     warningContainer: Color(0xFFFFF1D6),
     onWarningContainer: Color(0xFF4A2E00),
-    error: Color(0xFFF7323F),
+    error: Color(0xFFD31E2B),
     errorContainer: Color(0xFFFFE2E4),
     onErrorContainer: Color(0xFF7A0B14),
     accentBlue: Color(0xFF3A91E2),
